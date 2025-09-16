@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Find Your Perfect Stay</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-building"></i>
+                <span>Hostel Finder</span>
+            </div>
+            <!-- Google Translate Integration -->
+            <div id="google_translate_element" style="position: relative; z-index: 1000;"></div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-container">
+            <h2 class="section-header">
+                <i class="fas fa-search"></i>
+                Find Hostels Worldwide
+            </h2>
+            
+            <div class="search-box-container">
+                <input type="text" id="search-box" class="search-input" placeholder="Enter a location (city, address, etc.)">
+                <ul id="suggestions"></ul>
+            </div>
+            
+            <div class="search-buttons">
+                <button id="search-button" class="button primary-button">
+                    <i class="fas fa-search"></i> Search
+                </button>
+                <button id="voice-button" class="button outline-button">
+                    <i class="fas fa-microphone"></i> Voice
+                </button>
+                <button id="get-location" class="button secondary-button">
+                    <i class="fas fa-map-marker-alt"></i> Current Location
+                </button>
+                <button id="get-hostels" class="button outline-button">
+                    <i class="fas fa-bed"></i> Show All Hostels
+                </button>
+            </div>
+        </div>
+
+        <div class="results-container">
+            <div id="location-info" class="section hidden"></div>
+            <div id="hostel-results" class="section hidden"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">About Us</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Nearby Places Modal -->
+    <div id="nearby-places-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nearby Places</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="nearby-map"></div>
+                <div id="nearby-places-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot HTML structure -->
+    <div id="chatbot-container" class="chatbot-container">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <i class="fas fa-comments"></i>
+                <span>Hostel Helper</span>
+            </div>
+            <button id="chatbot-close" class="chatbot-close">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div id="chatbot-messages" class="chatbot-messages">
+            <!-- Messages will be dynamically added here -->
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatbot-input-field" placeholder="Ask me anything about hostels...">
+            <button id="chatbot-send">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+    
+    <button id="chatbot-toggle" class="chatbot-toggle">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
+    <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css" />
+    
+    <!-- Google Translate Script -->
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/nearby.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/translate.js"></script>
+</body>
+</html>
